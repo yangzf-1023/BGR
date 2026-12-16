@@ -1,0 +1,62 @@
+{
+  "root": ".",
+  "output_root": "outputs/main",
+  "datasets": {
+    "DTU-15": {
+      "scenes": [24, 37, 40, 55, 63, 65, 69, 83, 97, 105, 106, 110, 114, 118, 122],
+      "image_dir": "data/raw/dtu/Rectified/scan{scene}",
+      "calibration_dir": "data/raw/dtu/SampleSet/MVS Data/Calibration/cal18",
+      "gt_points": "data/eval/dtu/Points/stl/stl{scene_pad}_total.ply",
+      "obs_mask": "data/eval/dtu/ObsMask/ObsMask{scene}_10.mat",
+      "plane": "data/eval/dtu/ObsMask/Plane{scene}.mat",
+      "alignment": {
+        "voxel": 0.2,
+        "max_points": 200000,
+        "iterations": 30,
+        "trim_fraction": 0.9,
+        "max_correspondence": 20.0,
+        "with_scale": false
+      },
+      "evaluation": {"sample_max": 200000}
+    },
+    "7-Scenes": {
+      "scenes": ["chess", "fire", "heads", "office", "pumpkin", "redkitchen", "stairs"],
+      "manifest": "data/manifests/aaai_7scenes_49views_v1.tsv",
+      "gt_mesh_template": "data/raw/external_generalization/7scenes/7Scenes/meshes/{scene}.ply",
+      "alignment": {
+        "voxel": 0.0078125,
+        "max_points": 200000,
+        "iterations": 30,
+        "trim_fraction": 0.9,
+        "max_correspondence": 0.05,
+        "gt_sample_count": 1000000
+      },
+      "evaluation": {"sample_max": 200000}
+    },
+    "Replica": {
+      "scenes": ["office0", "office1", "office2", "office3", "office4", "room0", "room1", "room2"],
+      "manifest": "data/manifests/aaai_replica_49views_v1.tsv",
+      "alignment": {
+        "voxel": 0.01,
+        "max_points": 200000,
+        "iterations": 30,
+        "trim_fraction": 0.9,
+        "max_correspondence": 0.05,
+        "gt_sample_count": 1000000
+      },
+      "evaluation": {"sample_max": 200000}
+    }
+  },
+  "models": {
+    "omega": {"checkpoint": "checkpoints/VGGT-Omega/vggt_omega_1b_512.pt"},
+    "da3": {"checkpoint": "checkpoints/DA3-LARGE-1.1", "process_res": 504},
+    "pi3x": {"checkpoint": "checkpoints/Pi3X", "pixel_limit": 255000},
+    "vggt_d": {"checkpoint": "checkpoints/VGGT-1B/model.safetensors"}
+  },
+  "third_party": {
+    "vggt": "third_party/vggt",
+    "omega": "third_party/vggt-omega",
+    "pi3": "third_party/Pi3",
+    "da3": "third_party/Depth-Anything-3"
+  }
+}
